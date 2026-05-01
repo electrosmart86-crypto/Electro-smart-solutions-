@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maîtriser la Vidéo par l'IA | Electro Smart Solutions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* ─── TOKENS ─── */
+:root {
+  --ink:     #07080c;
+  --deep:    #0e0f14;
+  --surface: #15161e;
+  --card:    #1b1c27;
+  --border:  rgba(212,168,83,.15);
+  --border2: rgba(255,255,255,.06);
+  --gold:    #d4a853;
+  --gold2:   #f0c060;
+  --gold3:   #7a5c1e;
+  --amber:   #f59e0b;
+  --cream:   #f5edd8;
+  --muted:   #7a7b8e;
+  --text:    #c8c9d8;
+  --white:   #ffffff;
+}
+
+*,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--ink);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* grain */
+body::after {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23g)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events: none; z-index: 999; opacity: .6;
+}
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--ink); }
+::-webkit-scrollbar-thumb { background: var(--gold3); border-radius: 10px; }
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 6%;
+  background: rgba(7,8,12,.8);
+  backdrop-filter: blur(24px);
+  border-bottom: 1px solid var(--border);
+  transition: background .3s;
+}
+.logo {
+  display: flex; align-items: center; gap: 10px;
+  font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.05rem;
+  color: var(--white); text-decoration: none; letter-spacing: -.3px;
+}
+.logo-mark {
+  width: 34px; height: 34px;
+  background: linear-gradient(135deg, var(--gold), var(--amber));
+  border-radius: 7px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem;
+  box-shadow: 0 0 16px rgba(212,168,83,.45);
+}
+.logo em { color: var(--gold); font-style: normal; }
+
+.nav-pill {
+  background: linear-gradient(135deg, var(--gold), #b8831a);
+  color: #07080c;
+  padding: 9px 22px; border-radius: 100px;
+  font-family: 'Syne', sans-serif; font-weight: 800; font-size: .85rem;
+  text-decoration: none;
+  box-shadow: 0 0 20px rgba(212,168,83,.35);
+  transition: transform .2s, box-shadow .2s;
+}
+.nav-pill:hover { transform: translateY(-2px); box-shadow: 0 0 34px rgba(212,168,83,.55); }
+
+/* ─── HERO ─── */
+#hero {
+  min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+  padding: 130px 6% 80px;
+  text-align: center;
+}
+#hero::before {
+  content: ''; position: absolute;
+  top: -20%; left: 50%; transform: translateX(-50%);
+  width: 1000px; height: 800px;
+  background: radial-gradient(ellipse at center,
+    rgba(212,168,83,.12) 0%,
+    rgba(212,168,83,.04) 40%,
+    transparent 70%);
+  pointer-events: none;
+}
+#hero::after {
+  content: ''; position: absolute;
+  top: 38%; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg,
+    transparent 0%, rgba(212,168,83,.3) 30%,
+    rgba(212,168,83,.5) 50%,
+    rgba(212,168,83,.3) 70%, transparent 100%);
+  pointer-events: none;
+}
+
+/* decorative verticals */
+.film-strip {
+  position: absolute; width: 4px;
+  background: rgba(212,168,83,.08); border-radius: 2px;
+  animation: floatStrip 8s ease-in-out infinite;
+}
+.film-strip:nth-child(1) { height: 200px; top: 10%; left: 8%; animation-delay: 0s; }
+.film-strip:nth-child(2) { height: 150px; top: 30%; right: 5%; animation-delay: 2s; }
+.film-strip:nth-child(3) { height: 120px; bottom: 20%; left: 15%; animation-delay: 4s; }
+
+@keyframes floatStrip {
+  0%,100% { transform: translateY(0) scaleY(1); }
+  50% { transform: translateY(-15px) scaleY(1.05); }
+}
+
+.hero-inner { position: relative; z-index: 2; max-width: 840px; margin: 0 auto; }
+
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: rgba(212,168,83,.08);
+  border: 1px solid rgba(212,168,83,.25);
+  padding: 7px 20px; border-radius: 100px;
+  font-size: .75rem; font-weight: 600;
+  color: var(--gold); letter-spacing: 1.5px; text-transform: uppercase;
+  margin-bottom: 32px;
+  animation: fadeUp .8s ease both;
+}
+.eyebrow-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--gold); animation: blink 2s infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.2} }
+
+h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(2.2rem, 5.5vw, 3.9rem);
+  font-weight: 800; line-height: 1.15; letter-spacing: -1.5px;
+  color: var(--white);
+  animation: fadeUp .9s .1s ease both;
+}
+
+.gold-text {
+  background: linear-gradient(90deg, var(--gold) 0%, var(--gold2) 50%, var(--amber) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+  position: relative;
+}
+.gold-text::after {
+  content: '';
+  position: absolute; bottom: -4px; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.hero-sub-line {
+  margin-top: 12px;
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(1.1rem, 2.3vw, 1.4rem);
+  font-weight: 600;
+  color: rgba(255,255,255,.5);
+  animation: fadeUp .9s .2s ease both;
+}
+
+.hero-desc {
+  margin: 28px auto 44px; max-width: 560px;
+  font-size: 1.05rem; color: var(--muted); line-height: 1.8;
+  animation: fadeUp 1s .3s ease both;
+}
+.hero-desc strong { color: var(--cream); font-weight: 600; }
+
+.hero-btns {
+  display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;
+  animation: fadeUp 1s .4s ease both;
+}
+
+.btn-gold {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: linear-gradient(135deg, var(--gold), #b8831a);
+  color: #07080c; padding: 15px 36px; border-radius: 10px;
+  font-family: 'Syne', sans-serif; font-size: .95rem; font-weight: 800;
+  text-decoration: none; border: none; cursor: pointer;
+  box-shadow: 0 0 30px rgba(212,168,83,.4), inset 0 1px 0 rgba(255,255,255,.2);
+  transition: transform .2s, box-shadow .2s;
+}
+.btn-gold:hover { transform: translateY(-3px); box-shadow: 0 0 55px rgba(212,168,83,.6); }
+
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: transparent; color: var(--cream);
+  padding: 14px 28px; border-radius: 10px;
+  font-family: 'Syne', sans-serif; font-size: .92rem; font-weight: 700;
+  text-decoration: none;
+  border: 1px solid rgba(212,168,83,.3);
+  transition: border-color .2s, background .2s;
+}
+.btn-ghost:hover { border-color: rgba(212,168,83,.6); background: rgba(212,168,83,.07); }
+
+.urgency {
+  display: inline-flex; align-items: center; gap: 8px;
+  margin-top: 28px;
+  background: rgba(245,158,11,.08);
+  border: 1px solid rgba(245,158,11,.25);
+  padding: 8px 20px; border-radius: 100px;
+  font-size: .8rem; font-weight: 600; color: var(--amber);
+  animation: fadeUp 1s .55s ease both;
+}
+
+/* ─── SECTIONS ─── */
+section { padding: 96px 6%; }
+
+.s-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: .72rem; font-weight: 700; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--gold); margin-bottom: 14px;
+}
+.s-tag::before { content: ''; width: 22px; height: 2px; background: var(--gold); }
+
+.s-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(1.7rem, 3.5vw, 2.6rem);
+  font-weight: 800; color: var(--white);
+  line-height: 1.2; margin-bottom: 14px; letter-spacing: -.5px;
+}
+.s-sub { font-size: 1rem; color: var(--muted); line-height: 1.75; max-width: 540px; }
+
+/* ─── HIGHLIGHTS BAND ─── */
+#highlights {
+  background: var(--deep);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 32px 6%;
+}
+.hl-grid {
+  display: flex; gap: 0;
+  justify-content: space-around; flex-wrap: wrap;
+}
+.hl-item {
+  display: flex; align-items: center; gap: 14px;
+  padding: 16px 24px; position: relative;
+}
+.hl-item:not(:last-child)::after {
+  content: ''; position: absolute; right: 0; top: 20%; bottom: 20%;
+  width: 1px; background: var(--border);
+}
+.hl-icon {
+  width: 44px; height: 44px;
+  background: rgba(212,168,83,.1);
+  border: 1px solid rgba(212,168,83,.2);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; flex-shrink: 0;
+}
+.hl-val { font-family: 'Syne', sans-serif; font-size: 1.3rem; font-weight: 800; color: var(--white); line-height: 1; }
+.hl-val span { color: var(--gold); }
+.hl-lbl { font-size: .78rem; color: var(--muted); margin-top: 3px; }
+
+/* ─── CURRICULUM ─── */
+#curriculum { background: var(--ink); }
+
+.curriculum-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(270px,1fr));
+  gap: 18px; margin-top: 52px;
+}
+
+.curr-card {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 18px; padding: 32px 26px;
+  position: relative; overflow: hidden;
+  transition: transform .3s, border-color .3s, box-shadow .3s;
+}
+.curr-card::before {
+  content: ''; position: absolute; top: 0; left: 0;
+  width: 100px; height: 100px;
+  background: radial-gradient(circle at top left, rgba(212,168,83,.09), transparent 60%);
+  pointer-events: none;
+}
+.curr-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(212,168,83,.35);
+  box-shadow: 0 24px 60px rgba(0,0,0,.5), 0 0 30px rgba(212,168,83,.08);
+}
+.curr-num {
+  font-family: 'Syne', sans-serif; font-size: 3rem; font-weight: 800;
+  color: rgba(212,168,83,.1); line-height: 1; margin-bottom: 14px;
+  transition: color .3s;
+}
+.curr-card:hover .curr-num { color: rgba(212,168,83,.2); }
+.curr-icon {
+  width: 50px; height: 50px;
+  background: linear-gradient(135deg, rgba(212,168,83,.15), rgba(212,168,83,.05));
+  border: 1px solid rgba(212,168,83,.2);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem; margin-bottom: 18px;
+}
+.curr-card h3 {
+  font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700;
+  color: var(--white); margin-bottom: 10px; letter-spacing: -.2px;
+}
+.curr-card p { font-size: .87rem; color: var(--muted); line-height: 1.7; }
+.curr-tag {
+  display: inline-block; margin-top: 16px;
+  background: rgba(212,168,83,.08); border: 1px solid rgba(212,168,83,.18);
+  color: var(--gold); font-size: .72rem; font-weight: 600;
+  padding: 4px 12px; border-radius: 100px; letter-spacing: .5px;
+}
+
+/* ─── SURVEY ─── */
+#survey { background: var(--deep); }
+
+.survey-wrap { max-width: 780px; margin: 0 auto; }
+
+.survey-intro {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px; padding: 36px;
+  margin-bottom: 28px; text-align: center;
+}
+.survey-intro p { font-size: 1rem; color: var(--muted); line-height: 1.8; max-width: 540px; margin: 12px auto 0; }
+
+.q-card {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 16px; padding: 28px 30px; margin-bottom: 16px;
+  transition: border-color .3s;
+}
+.q-card:hover { border-color: rgba(212,168,83,.25); }
+
+.q-num {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 28px; height: 28px;
+  background: linear-gradient(135deg, var(--gold), var(--amber));
+  color: #07080c; font-size: .75rem; font-weight: 800;
+  border-radius: 7px; flex-shrink: 0;
+  font-family: 'Syne', sans-serif;
+}
+.q-header { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+.q-text { font-family: 'Syne', sans-serif; font-size: .98rem; font-weight: 700; color: var(--white); flex: 1; }
+
+.options { display: flex; flex-wrap: wrap; gap: 10px; }
+.opt {
+  display: flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,.03);
+  border: 1px solid var(--border2);
+  border-radius: 100px; padding: 8px 16px;
+  font-size: .85rem; color: var(--text);
+  cursor: pointer;
+  transition: background .2s, border-color .2s, color .2s;
+  user-select: none;
+}
+.opt:hover, .opt.selected {
+  background: rgba(212,168,83,.1);
+  border-color: rgba(212,168,83,.4);
+  color: var(--gold);
+}
+
+/* ─── INSTRUCTOR ─── */
+#instructor { background: var(--ink); }
+
+.instructor-wrap {
+  display: grid; grid-template-columns: auto 1fr;
+  gap: 56px; align-items: center;
+  max-width: 880px; margin: 52px auto 0;
+}
+.instructor-visual { text-align: center; }
+
+.instructor-avatar {
+  width: 160px; height: 160px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold), var(--amber), #b8831a);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Syne', sans-serif; font-size: 2.8rem; font-weight: 800;
+  color: #07080c;
+  border: 4px solid rgba(212,168,83,.3);
+  box-shadow: 0 0 50px rgba(212,168,83,.25), 0 0 100px rgba(212,168,83,.1);
+  margin: 0 auto; position: relative; z-index: 1;
+}
+.instructor-ring {
+  position: absolute; inset: -16px; border-radius: 50%;
+  border: 1px solid rgba(212,168,83,.15);
+  animation: spin 15s linear infinite;
+}
+.instructor-ring::before {
+  content: '⚡'; position: absolute; top: -8px; left: 50%;
+  transform: translateX(-50%);
+  background: var(--ink); padding: 0 4px; font-size: .7rem;
+}
+@keyframes spin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+
+.instructor-stats {
+  display: flex; gap: 16px; justify-content: center;
+  margin-top: 20px; flex-wrap: wrap;
+}
+.i-stat {
+  text-align: center;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 10px 16px;
+}
+.i-stat-val { font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 800; color: var(--gold); }
+.i-stat-lbl { font-size: .7rem; color: var(--muted); }
+
+.instructor-info h2 {
+  font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800;
+  color: var(--white); letter-spacing: -.5px; margin-bottom: 6px;
+}
+.instructor-title {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(212,168,83,.08); border: 1px solid rgba(212,168,83,.2);
+  color: var(--gold); font-size: .78rem; font-weight: 700;
+  padding: 5px 14px; border-radius: 100px; margin-bottom: 18px;
+}
+.instructor-bio { font-size: .94rem; color: var(--muted); line-height: 1.8; margin-bottom: 22px; }
+.instructor-bio strong { color: var(--cream); font-weight: 600; }
+
+.cert-badges { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; }
+.cert {
+  display: flex; align-items: center; gap: 7px;
+  background: var(--surface); border: 1px solid var(--border2);
+  border-radius: 8px; padding: 7px 14px;
+  font-size: .78rem; color: var(--text); font-weight: 600;
+}
+
+/* ─── REGISTER ─── */
+#register {
+  background: var(--deep); text-align: center;
+  position: relative; overflow: hidden;
+}
+#register::before {
+  content: ''; position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  width: 700px; height: 500px;
+  background: radial-gradient(ellipse, rgba(212,168,83,.1) 0%, transparent 70%);
+  pointer-events: none;
+}
+.register-inner { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+
+.register-box {
+  background: var(--card);
+  border: 1px solid rgba(212,168,83,.2);
+  border-radius: 24px; padding: 56px 40px;
+  position: relative; overflow: hidden; margin-top: 48px;
+}
+.register-box::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--gold3), var(--gold), var(--gold2), var(--gold));
+}
+.register-box h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800;
+  color: var(--white); line-height: 1.25; margin-bottom: 16px; letter-spacing: -.5px;
+}
+.register-box p { font-size: .98rem; color: var(--muted); line-height: 1.75; max-width: 480px; margin: 0 auto 36px; }
+
+.qr-section {
+  display: flex; align-items: center; justify-content: center;
+  gap: 40px; flex-wrap: wrap; margin-bottom: 36px;
+}
+.qr-frame {
+  background: var(--white); border-radius: 16px; padding: 14px;
+  box-shadow: 0 0 50px rgba(212,168,83,.2), 0 0 0 1px rgba(212,168,83,.3);
+  transition: transform .3s, box-shadow .3s; flex-shrink: 0;
+}
+.qr-frame:hover { transform: scale(1.04); box-shadow: 0 0 70px rgba(212,168,83,.35), 0 0 0 1px rgba(212,168,83,.5); }
+.qr-frame img { width: 150px; height: 150px; display: block; image-rendering: crisp-edges; }
+
+.qr-info { text-align: left; }
+.qr-info h4 { font-family: 'Syne', sans-serif; font-size: 1.05rem; font-weight: 700; color: var(--white); margin-bottom: 8px; }
+.qr-info p { font-size: .84rem; color: var(--muted); line-height: 1.7; margin-bottom: 16px; max-width: 260px; }
+
+.wa-btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: linear-gradient(135deg, #25d366, #128c3e);
+  color: #fff; padding: 13px 26px; border-radius: 10px;
+  font-family: 'Syne', sans-serif; font-size: .88rem; font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 0 25px rgba(37,211,102,.3);
+  transition: transform .2s, box-shadow .2s;
+}
+.wa-btn:hover { transform: translateY(-2px); box-shadow: 0 0 40px rgba(37,211,102,.5); color: #fff; }
+
+.register-perks {
+  display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+  padding-top: 28px; border-top: 1px solid var(--border2);
+}
+.perk { display: flex; align-items: center; gap: 7px; font-size: .8rem; color: var(--muted); }
+.perk-check {
+  width: 18px; height: 18px;
+  background: rgba(212,168,83,.12); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--gold); font-size: .65rem; flex-shrink: 0;
+}
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--ink); border-top: 1px solid var(--border);
+  padding: 32px 6%;
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 16px;
+}
+.footer-brand { display: flex; align-items: center; gap: 10px; }
+.footer-brand span { font-size: .78rem; color: var(--muted); }
+.footer-legal { font-size: .75rem; color: var(--muted); }
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.reveal { opacity: 0; transform: translateY(30px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 760px) {
+  .instructor-wrap { grid-template-columns: 1fr; text-align: center; }
+  .cert-badges { justify-content: center; }
+  .hl-item:not(:last-child)::after { display: none; }
+  .register-box { padding: 36px 20px; }
+  .qr-info { text-align: center; }
+  nav .nav-pill { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- FILM STRIP DECO -->
+<div class="film-strip"></div>
+<div class="film-strip"></div>
+<div class="film-strip"></div>
+
+<!-- ─── NAV ─── -->
+<nav>
+  <a href="#" class="logo">
+    <div class="logo-mark">⚡</div>
+    Electro <em>Smart</em>
+  </a>
+  <a href="#register" class="nav-pill">S'inscrire →</a>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section id="hero">
+  <div class="hero-inner">
+
+    <div class="hero-eyebrow">
+      <span class="eyebrow-dot"></span>
+      Formation Exclusive &nbsp;·&nbsp; Electro Smart Solutions
+    </div>
+
+    <h1>
+      Maîtriser la création vidéo<br>
+      <span class="gold-text">par l'Intelligence Artificielle 🎬</span>
+    </h1>
+    <p class="hero-sub-line">De zéro… jusqu'à votre premier vrai client !</p>
+
+    <p class="hero-desc">
+      On ne parle pas que des outils — on <strong>construit votre avenir professionnel</strong>
+      dans le monde de la production vidéo numérique. Une formation intensive qui vous emmène
+      de débutant à la maîtrise de la vidéo cinématographique 8K, et transforme votre compétence en revenus réels.
+    </p>
+
+    <div class="hero-btns">
+      <a href="#register" class="btn-gold">Réserver ma place →</a>
+      <a href="#curriculum" class="btn-ghost">Voir le programme ↓</a>
+    </div>
+
+    <div class="urgency">
+      🔥 &nbsp; Places limitées — Premier groupe uniquement
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── HIGHLIGHTS ─── -->
+<div id="highlights">
+  <div class="hl-grid">
+    <div class="hl-item reveal">
+      <div class="hl-icon">🎬</div>
+      <div>
+        <div class="hl-val"><span>8K</span> Qualité</div>
+        <div class="hl-lbl">Vidéo cinématographique réelle</div>
+      </div>
+    </div>
+    <div class="hl-item reveal">
+      <div class="hl-icon">🤖</div>
+      <div>
+        <div class="hl-val"><span>10+</span> Outils</div>
+        <div class="hl-lbl">Moteurs IA de pointe</div>
+      </div>
+    </div>
+    <div class="hl-item reveal">
+      <div class="hl-icon">💼</div>
+      <div>
+        <div class="hl-val">Premier <span>Client</span></div>
+        <div class="hl-lbl">Stratégie d'acquisition client</div>
+      </div>
+    </div>
+    <div class="hl-item reveal">
+      <div class="hl-icon">🎯</div>
+      <div>
+        <div class="hl-val"><span>100%</span> Pratique</div>
+        <div class="hl-lbl">Projets réels, application immédiate</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── PROGRAMME ─── -->
+<section id="curriculum">
+  <div class="reveal">
+    <div class="s-tag">Programme</div>
+    <h2 class="s-title">Ce que vous apprendrez<br>dans cette aventure</h2>
+    <p class="s-sub">Un parcours pédagogique qui allie maîtrise technique et intelligence commerciale pour bâtir une carrière durable.</p>
+  </div>
+  <div class="curriculum-grid">
+
+    <div class="curr-card reveal">
+      <div class="curr-num">01</div>
+      <div class="curr-icon">🎞️</div>
+      <h3>Maîtrise Technique — Vidéo Cinématographique</h3>
+      <p>Créez des vidéos en qualité 8K avec les moteurs d'IA les plus puissants — du zéro absolu jusqu'au rendu professionnel.</p>
+      <span class="curr-tag">Sora · Runway · Kling</span>
+    </div>
+
+    <div class="curr-card reveal">
+      <div class="curr-num">02</div>
+      <div class="curr-icon">🧠</div>
+      <h3>Ingénierie des Prompts — Prompt Engineering</h3>
+      <p>Les secrets pour transformer une idée en visuel époustouflant — comment rédiger des prompts qui génèrent des scènes incroyables.</p>
+      <span class="curr-tag">Prompting Avancé</span>
+    </div>
+
+    <div class="curr-card reveal">
+      <div class="curr-num">03</div>
+      <div class="curr-icon">💰</div>
+      <h3>Transformer la Compétence en Revenu</h3>
+      <p>Stratégies de personal branding et techniques pour convaincre votre premier client — du portfolio professionnel à la tarification.</p>
+      <span class="curr-tag">Freelance · Personal Brand</span>
+    </div>
+
+    <div class="curr-card reveal">
+      <div class="curr-num">04</div>
+      <div class="curr-icon">🚀</div>
+      <h3>Application Pratique — Projets Réels</h3>
+      <p>Travaillez sur des projets concrets qui répondent aux exigences actuelles du marché pour construire un portfolio qui attire les clients.</p>
+      <span class="curr-tag">Portfolio Réel</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── QUESTIONNAIRE ─── -->
+<section id="survey">
+  <div class="survey-wrap">
+    <div class="reveal" style="margin-bottom:36px">
+      <div class="s-tag">Questionnaire de profil</div>
+      <h2 class="s-title">Avant de commencer…<br>apprenons à vous connaître</h2>
+    </div>
+
+    <div class="survey-intro reveal">
+      <span style="font-size:2rem">✨</span>
+      <p>Nous croyons que chaque créateur a une empreinte unique. Répondez à ces questions pour que nous concevions une expérience d'apprentissage parfaitement adaptée à votre ambition.</p>
+    </div>
+
+    <!-- Q1 -->
+    <div class="q-card reveal">
+      <div class="q-header">
+        <span class="q-num">1</span>
+        <span class="q-text">Quel est votre domaine actuel ?</span>
+      </div>
+      <div class="options">
+        <span class="opt" onclick="toggleOpt(this)"><span>🎓</span> Étudiant(e)</span>
+        <span class="opt" onclick="toggleOpt(this)"><span>🎨</span> Designer</span>
+        <span class="opt" onclick="toggleOpt(this)"><span>📱</span> Créateur de contenu</span>
+        <span class="opt" onclick="toggleOpt(this)"><span>💼</span> Entrepreneur</span>
+        <span class="opt" onclick="toggleOpt(this)"><span>👔</span> Salarié</span>
+        <span class="opt" onclick="toggleOpt(this)"><span>🔍</span> Autre</span>
+      </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="q-card reveal">
+      <div class="q-header">
+        <span class="q-num">2</span>
+        <span class="q-text">Quel type de vidéo vous attire le plus ?</span>
+      </div>
+      <div class="options">
+        <span class="opt" onclick="toggleOpt(this)"><span>📣</span> Publicités & Spots</span>
+        <span class="opt" onclick="toggleOpt(this)"><span>🎭</span> Courts métrages</span>
+        <span class="opt" onclick="toggleOpt(this)"><span>📚</span> Contenu éducatif</span>
+        <span class="opt" onclick="toggleOpt(this)"><span>🎨</span> Art expérimental</span>
+        <span class="opt" onclick="toggleOpt(this)"><span>📲</span> Reels & Réseaux sociaux</span>
+      </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="q-card reveal">
+      <div class="q-header">
+        <span class="q-num">3</span>
+        <span class="q-text">Quel est votre objectif principal avec cette formation ?</span>
+      </div>
+      <div class="options">
+        <span class="opt" onclick="toggleOpt(this)"><span>❤️</span> Développer un hobby</span>
+        <span class="opt" onclick="toggleOpt(this)"><span>💻</span> Travailler en Freelance</span>
+        <span class="opt" onclick="toggleOpt(this)"><span>🏢</span> Booster mon entreprise</span>
+        <span class="opt" onclick="toggleOpt(this)"><span>🚀</span> Lancer une agence</span>
+      </div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="q-card reveal">
+      <div class="q-header">
+        <span class="q-num">4</span>
+        <span class="q-text">Quel est votre niveau avec les outils d'IA ?</span>
+      </div>
+      <div class="options">
+        <span class="opt" onclick="toggleOpt(this)"><span>🌱</span> Débutant total</span>
+        <span class="opt" onclick="toggleOpt(this)"><span>⚡</span> Notions de base</span>
+        <span class="opt" onclick="toggleOpt(this)"><span>🔥</span> Utilisateur intermédiaire</span>
+        <span class="opt" onclick="toggleOpt(this)"><span>🏆</span> Avancé & confirmé</span>
+      </div>
+    </div>
+
+    <div class="reveal" style="text-align:center; margin-top:32px">
+      <a href="https://wa.me/212673920172?text=Bonjour%2C%20je%20souhaite%20rejoindre%20la%20formation%20Vidéo%20IA%20d'Electro%20Smart%20Solutions" target="_blank" class="btn-gold">
+        Envoyer mes réponses & Réserver →
+      </a>
+      <p style="font-size:.78rem; color:var(--muted); margin-top:14px">Le Directeur Technique vous contactera sous 24h</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FORMATEUR ─── -->
+<section id="instructor">
+  <div class="reveal" style="text-align:center">
+    <div class="s-tag" style="justify-content:center">Le Formateur</div>
+    <h2 class="s-title">Apprenez des meilleurs</h2>
+  </div>
+
+  <div class="instructor-wrap">
+    <div class="instructor-visual reveal">
+      <div style="position:relative; display:inline-block">
+        <div class="instructor-avatar">HM</div>
+        <div class="instructor-ring"></div>
+      </div>
+      <div class="instructor-stats">
+        <div class="i-stat">
+          <div class="i-stat-val">+15</div>
+          <div class="i-stat-lbl">ans d'expérience</div>
+        </div>
+        <div class="i-stat">
+          <div class="i-stat-val">+120</div>
+          <div class="i-stat-lbl">projets livrés</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="instructor-info reveal">
+      <h2>Hassan Maarouf</h2>
+      <div class="instructor-title">⚡ Directeur Technique — Electro Smart Solutions</div>
+      <p class="instructor-bio">
+        Consultant en transformation digitale et automatisation des entreprises par l'IA — il combine
+        <strong>plus de 15 ans</strong> d'expérience en marketing, design et intelligence artificielle
+        avec une expertise terrain profonde dans les secteurs de l'hôtellerie-restauration et de l'éducation.
+        Il croit que la technologie seule ne fait pas la différence —
+        c'est <strong>la bonne formation</strong> qui la fait.
+      </p>
+      <div class="cert-badges">
+        <span class="cert"><span>🏅</span> Gemini Certified Educator</span>
+        <span class="cert"><span>🤖</span> AI Automation Expert</span>
+        <span class="cert"><span>🎓</span> Digital Transformation</span>
+      </div>
+      <a href="https://wa.me/212673920172" target="_blank" class="wa-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        +212 673 920 172
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── INSCRIPTION ─── -->
+<section id="register">
+  <div class="register-inner reveal">
+    <div class="s-tag" style="justify-content:center">Inscription</div>
+    <h2 class="s-title" style="text-align:center">Prêt à vous lancer ?<br><span class="gold-text">Votre place vous attend</span></h2>
+
+    <div class="register-box">
+      <h2>Contactez directement le Directeur Technique</h2>
+      <p>Scannez le code ci-dessous ou cliquez le bouton pour contacter Hassan Maarouf directement sur WhatsApp et confirmer votre inscription au groupe exclusif.</p>
+
+      <div class="qr-section">
+        <div class="qr-frame">
+          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJYAAACWAQMAAAAGz+OhAAAABlBMVEX///8AAABVwtN+AAAACXBIWXMAAA7EAAAOxAGVKw4bAAABIUlEQVRIib2WMQ6DQAwEjSiuvCfwFD4WhfCzewpPoHSBcNZ2EhEpZW6taxgKVuv1GZEftRiqSW1mp0z+oH9nN3yntqO2st1leogMJFYNAC9sG3RazVYmgw0q0MJm4y4ynVQW3ts+q7NrP/qyzBrkwHj9yl9fljWahZBr9WXQclSDByJ3xNyTTmGoAwf2I+OIm5DYsgN43Apch/fboiQ2wwDIiYafmTUCw2yN1nBsw3i5nA4sc5XzK9lfCgsth8zqYAmfKSyEwOJMlL7uEgYTz5W9lqBPMYNlxX2Fbg/eeQr73JMFGyGuSqWw3As4Gsa/e96fxaXh8xuyfCsRmf9iicCG73+B/gz7N5pfaCy8j9nygY7twGCZNYt1XyzGi8J+1BOvRJhyeGgxaAAAAABJRU5ErkJggg==" alt="QR Code WhatsApp Hassan Maarouf">
+        </div>
+        <div class="qr-info">
+          <h4>Scannez pour vous inscrire</h4>
+          <p>WhatsApp s'ouvrira directement pour contacter M. Hassan Maarouf et confirmer votre inscription.</p>
+          <a href="https://wa.me/212673920172?text=Bonjour%20M.%20Hassan%2C%20je%20souhaite%20m'inscrire%20à%20la%20formation%20Vidéo%20IA%20d'Electro%20Smart%20Solutions" target="_blank" class="wa-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Contacter sur WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="register-perks">
+        <span class="perk"><span class="perk-check">✓</span> Groupe exclusif & limité</span>
+        <span class="perk"><span class="perk-check">✓</span> Suivi personnalisé post-formation</span>
+        <span class="perk"><span class="perk-check">✓</span> Projets réels + Certificat</span>
+        <span class="perk"><span class="perk-check">✓</span> Réponse sous 24h</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-brand">
+    <div class="logo-mark" style="width:28px;height:28px;font-size:.85rem">⚡</div>
+    <div>
+      <div class="logo" style="font-size:.9rem;color:var(--white)">Electro <em>Smart</em> Solutions</div>
+      <span>Près de l'hôtel Monia, Fès · +212 673 920 172</span>
+    </div>
+  </div>
+  <div class="footer-legal">© 2025 Electro Smart Solutions — Tous droits réservés</div>
+</footer>
+
+<script>
+// Scroll reveal
+const obs = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 90);
+      obs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(r => obs.observe(r));
+
+// Single-select options
+function toggleOpt(el) {
+  el.closest('.options').querySelectorAll('.opt').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+// Nav on scroll
+window.addEventListener('scroll', () => {
+  document.querySelector('nav').style.background =
+    window.scrollY > 50 ? 'rgba(7,8,12,.97)' : 'rgba(7,8,12,.8)';
+});
+</script>
+</body>
+</html>
